@@ -97,3 +97,21 @@ Skip steps 2, 3 and 8:
 docker build -t rag-app .
 docker run -p 8000:8000 --env-file .env rag-app
 ```
+## MCP server
+
+Exposes `search_documents` as an MCP tool, so AI apps can search the guide.
+
+**Run** 
+
+```bash
+python mcp_server.py
+```
+
+serves MCP at `http://127.0.0.1:8001/mcp`
+
+**Test** with the MCP Inspector:
+
+```bash 
+npx @modelcontextprotocol/inspector
+```
+Choose Streamable HTTP, URL `http://127.0.0.1:8001/mcp`, Connect, then List Tools.
